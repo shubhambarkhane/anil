@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>Anil Mobile Shop | Barkhane Shop</title>
+<style>
+:root{--navy:#101a35;--blue:#2457d6;--cyan:#22b8cf;--ink:#172033;--muted:#667085;--bg:#f4f7fc;--line:#e7ebf3;--white:#fff;--shadow:0 12px 35px rgba(20,36,75,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+.welcome-banner{background:#0b142e;color:#fff;text-align:center;padding:32px 18px 27px;border-bottom:1px solid #ffffff12}
+.welcome-banner h1{font-size:clamp(32px,5.2vw,58px);line-height:1.08;margin:0 0 10px;font-weight:850;letter-spacing:-1.4px}
+.welcome-banner p{font-size:clamp(20px,3.4vw,38px);line-height:1.2;margin:0;color:#d9e4ff;font-weight:400;letter-spacing:.1px}
+header{background:linear-gradient(115deg,#101a35,#193b83 70%,#176b91);color:white}
+.navwrap{max-width:1200px;margin:auto;padding:18px 22px;display:flex;align-items:center;gap:25px;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:15px;font-weight:850;font-size:clamp(22px,3vw,34px);letter-spacing:.2px}.brandmark{width:64px;height:64px;border-radius:19px;background:linear-gradient(135deg,#39d0e2,#4774ff);display:grid;place-items:center;font-size:36px;box-shadow:0 7px 20px #0003}
+nav{display:flex;gap:25px;align-items:center;font-size:14px;color:#e4ebff}nav a:hover{color:#69e3f0}
+.cartnav{border:1px solid #ffffff55;background:#ffffff16;color:white;padding:10px 15px;border-radius:12px;font-weight:700}
+.hero{max-width:1200px;margin:auto;padding:42px 22px 58px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:30px}
+.eyebrow{color:#7ee8f0;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:13px 0 16px;max-width:700px;letter-spacing:-1.5px}
+.hero p{color:#d7e2ff;line-height:1.7;max-width:570px;margin:0 0 25px}
+.primary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:linear-gradient(110deg,#32c6d7,#3d70f4);color:white;padding:13px 20px;font-weight:800;box-shadow:0 8px 20px #071b4b55}
+.hero-art{justify-self:center;width:min(100%,330px);aspect-ratio:1;border-radius:34px;background:linear-gradient(145deg,#ffffff24,#ffffff08);border:1px solid #ffffff35;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff28;width:260px;height:260px}.hero-art:after{width:190px;height:190px}
+.phone{z-index:1;width:118px;height:220px;border:7px solid #dce8ff;border-radius:25px;background:linear-gradient(160deg,#1b2d56,#3a80d8);box-shadow:0 22px 35px #0005;display:grid;place-items:center;font-size:58px}
+main{max-width:1200px;margin:auto;padding:34px 22px 70px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-4px 0 38px}
+.benefit{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 18px #162b5410}
+.benefit .ico{width:40px;height:40px;border-radius:12px;background:#edf4ff;display:grid;place-items:center;font-size:19px}
+.benefit b{display:block;font-size:13px}.benefit small{color:var(--muted);font-size:11px}
+.shop-notice{display:flex;flex-direction:column;gap:5px;background:#eaf3ff;border:1px solid #cbdcf8;color:#193b83;border-radius:14px;padding:15px 18px;margin:0 0 32px;font-size:13px;line-height:1.5}.shop-notice strong{font-size:15px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.sectionhead h2{margin:0;font-size:28px;letter-spacing:-.6px}.sectionhead p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.searchbox{flex:1;min-width:200px;position:relative}.searchbox input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}.searchbox span{position:absolute;left:14px;top:11px;font-size:18px;color:#8a94a8}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:#526078;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:700}.filter.active{background:#182d5b;color:white;border-color:#182d5b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 5px 20px #1d31520a;transition:.2s;display:flex;flex-direction:column;min-width:0}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.photo{height:170px;background:#f7f9fd;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+.photo img{width:100%;height:100%;object-fit:contain;padding:8px}
+.product h3{font-size:14px;margin:0 0 5px;line-height:1.35}.desc{font-size:11px;color:var(--muted);line-height:1.5;min-height:32px;margin:0 0 7px}
+.variant{font-size:10px;color:#3159ac;font-weight:800;background:#eff4ff;border-radius:6px;padding:4px 7px;align-self:flex-start;margin-bottom:10px}
+.productbottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.price{font-size:12px;font-weight:850;color:#2457d6}.add{border:0;background:#172d5d;color:white;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:800}.add:hover{background:#2c62d8}
+.empty{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);background:white;border-radius:15px}
+.about{margin-top:55px;background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about h2{margin:0 0 8px}.about p{color:var(--muted);line-height:1.7;font-size:13px}.contactcard{background:#f2f6ff;border-radius:15px;padding:20px}.contactcard strong{font-size:18px}.contactcard a{display:inline-block;margin-top:10px;color:#2457d6;font-weight:800}
+footer{background:#0d1730;color:#c8d4f0;padding:30px 22px;text-align:center;font-size:12px}footer b{color:white}
+.overlay{position:fixed;inset:0;background:#07112688;z-index:10;opacity:0;visibility:hidden;transition:.2s}.overlay.show{opacity:1;visibility:visible}
+.cartpanel{position:fixed;z-index:11;right:0;top:0;height:100%;width:min(440px,100%);background:white;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;box-shadow:-15px 0 45px #0002}.cartpanel.show{transform:translateX(0)}
+.carthead{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.carthead h2{margin:0;font-size:20px}.close{border:0;background:#f0f3f8;border-radius:9px;width:36px;height:36px;font-size:20px}
+.cartitems{padding:15px 20px;overflow:auto;flex:1}.cartrow{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cartrow img{width:62px;height:62px;object-fit:contain;background:#f6f8fc;border-radius:10px}.cartrow b{font-size:12px;display:block}.cartrow small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;width:24px;height:24px}.remove{border:0;background:none;color:#d04444;font-size:11px;margin-top:5px;padding:0}
+.cartfoot{padding:18px 20px;border-top:1px solid var(--line)}.total{display:flex;justify-content:space-between;font-size:17px;font-weight:850;margin-bottom:13px}.checkout{width:100%;border:0;border-radius:11px;background:#20a56b;color:white;padding:14px;font-weight:850}.note{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.photo{height:150px}}
+@media(max-width:650px){.welcome-banner{padding:27px 12px 23px}.welcome-banner h1{font-size:34px}.welcome-banner p{font-size:23px}.brandmark{width:48px;height:48px;border-radius:14px;font-size:28px}.navwrap{padding:13px 16px;flex-wrap:wrap}.brand{font-size:17px}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:12px}.hero{padding:35px 18px 45px;grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:39px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px}.photo{height:125px}.product h3{font-size:12px}.desc{font-size:10px}.add{padding:8px;font-size:10px}.price{font-size:15px}.sectionhead h2{font-size:23px}.about{grid-template-columns:1fr;padding:19px}main{padding:25px 13px 50px}}
+</style>
+</head>
+<body>
+<header id="home">
+  <div class="welcome-banner"><h1>Anil Mobile Shop</h1><p>Welcome to Barkhane Shop</p></div>
+  <div class="navwrap">
+    <a class="brand" href="#home"><span class="brandmark">⚡</span><span>Anil Mobile Shop</span></a>
+    <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">Contact</a></nav>
+    <button class="cartnav" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+  </div>
+  <section class="hero">
+    <div><div class="eyebrow">Welcome to Barkhane Shop</div><h1>Explore Our Mobile & Daily-Use Accessories</h1><p>Browse mobile accessories, batteries, chargers, watches, belts, TV remotes and cables. All products are available for purchase by visiting our shop.</p><a class="primary" href="#products">Shop products&nbsp; →</a></div>
+    <div class="hero-art"><div class="phone">📱</div></div>
+  </section>
+</header>
+<main>
+  <section class="benefits">
+    <div class="benefit"><span class="ico">🛍️</span><div><b>Easy shopping</b><small>Browse all products in one place</small></div></div>
+    <div class="benefit"><span class="ico">🛒</span><div><b>Simple cart</b><small>Add items and update quantities</small></div></div>
+    <div class="benefit"><span class="ico">💬</span><div><b>WhatsApp Enquiry</b><small>Ask about product availability</small></div></div>
+  </section>
+  <div class="shop-notice"><strong>📍 Shop Visit Only</strong><span>Products can be purchased only by visiting Anil Mobile Shop. No online ordering or online payment is available. WhatsApp is for enquiries only.</span></div>
+  <section id="products">
+    <div class="sectionhead"><div><h2>Our Products</h2><p>Explore all 55 products. Prices are available at the shop.</p></div></div>
+    <div class="controls">
+      <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search chargers, cables, headphones..." oninput="renderProducts()"></label>
+      <div class="filters" id="filters">
+        <button class="filter active" data-cat="All" onclick="setCategory('All',this)">All</button>
+        <button class="filter" data-cat="Charger" onclick="setCategory('Charger',this)">Chargers</button>
+        <button class="filter" data-cat="Data cable" onclick="setCategory('Data cable',this)">Cables</button>
+        <button class="filter" data-cat="Headphone" onclick="setCategory('Headphone',this)">Audio</button>
+        <button class="filter" data-cat="Battery" onclick="setCategory('Battery',this)">Batteries</button>
+        <button class="filter" data-cat="Speaker" onclick="setCategory('Speaker',this)">Speakers</button>
+        <button class="filter" data-cat="Boys & Kids" onclick="setCategory('Boys & Kids',this)">Boys & Kids</button>
+        <button class="filter" data-cat="TV Accessories" onclick="setCategory('TV Accessories',this)">TV Accessories</button>
+        <button class="filter" data-cat="Phone Protection" onclick="setCategory('Phone Protection',this)">Phone Protection</button>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <section class="about" id="about">
+    <div><h2>Welcome to Barkhane Shop</h2><p>Thank you for visiting Anil Mobile Shop. Browse the catalogue and use WhatsApp only to ask about product availability. To purchase any product, please visit the shop.</p></div>
+    <div class="contactcard"><strong>Sonu Barkhane</strong><p>For product availability enquiries only</p><a href="tel:7898189106">📞 7898189106</a><br><a href="https://wa.me/917898189106" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
+  </section>
+</main>
+<footer><b>Anil Mobile Shop</b><br>Welcome to Barkhane Shop<br><br>© <span id="year"></span> All rights reserved.</footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cartpanel" id="cartPanel" aria-label="Shopping cart">
+  <div class="carthead"><h2>🛒 Your cart</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div>
+  <div class="cartitems" id="cartItems"></div>
+  <div class="cartfoot"><button class="checkout" onclick="checkout()">Send Enquiry on WhatsApp</button><p class="note">This list is only for product enquiries. To purchase, please visit Anil Mobile Shop. No orders or payments are accepted online.</p></div>
+</aside>
+<script>
+const products = [{"id": 1, "title": "Charger", "desc": "Riviera charger 12W SPEED", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6FIZSvqWu9IgtKB7QMIvh0_KhUYJbn6fMXzvn0OwKiA&s=10", "alt": "Charger"}, {"id": 2, "title": "Charger", "desc": "Riviera charger 12W POWER", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSITtL2Zs_A2xjDfplMDXRTrwp1o-h6e55GQc7ob8ukmw&s=10", "alt": "Charger"}, {"id": 3, "title": "Charger", "desc": "Riviera charger 85W VOOC 3X FASTER", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR28KoUQVpq_IN0qs0Bs01WKPSD_KnTAt8RVTy9n-EnIg&s=10", "alt": "Charger"}, {"id": 4, "title": "Charger", "desc": "Riviera charger TOWER 3AMP FASTER", "variant": "TYPE-C, V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCr7H8JJllBKjqyEaFnJxkfEDU9Zln58S-GAcC5xEJVw&s=10", "alt": "Charger"}, {"id": 5, "title": "Charger", "desc": "Riviera charger 20W NEWTON FASTER Charge", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPl9LsSnFZEXxuBnhIeEwF4SqTfw9T_VKq32yH1Yl0Sg&s=10", "alt": "Charger"}, {"id": 6, "title": "Data cable", "desc": "Riviera Data cable TURBO 25W", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxQJZk-QYabReiDvv8IhiHOWCkqzJ4o3yxEP9VssqRcg&s=10", "alt": "Data cable "}, {"id": 7, "title": "Data cable", "desc": "Riviera Data cable TURBO 25W", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmh5QMacccJ1ebim9_obh5QVK-vd6nINfiK4jrGYH5Wg&s=10", "alt": "Data cable "}, {"id": 8, "title": "Data cable", "desc": "Riviera Data cable", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5jdqQXnEa9TEF3RkODAvvPwEhtQIYienNU-65yHGb6A&s", "alt": "Data cable "}, {"id": 9, "title": "Riviera Headphone", "desc": "Riviera Headphone MINGLE", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpRkLXhwY6e0Pr_Bi21E-wgPV4XtsBO2QL4tdC_lx90w&s=10", "alt": "Headphone"}, {"id": 10, "title": "Riviera Bluetooth", "desc": "Riviera ZORO Mognetic Earbuds", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqwBt0T55VVcTLEkRd6mp_CT2vS0oAzvMlWfpMh9ntKQ&s=10", "alt": "Headphones "}, {"id": 11, "title": "Riviera Bluetooth", "desc": "Riviera Zazz an elevating sound experiencf", "variant": "", "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/534597337/YW/RF/FJ/250107884/riviera-zazz-wireless-neckband-earphones-500x500.jpeg", "alt": "Headphones "}, {"id": 12, "title": "Riviera Bluetooth", "desc": "Riviera Ziva an elevating sound experiencf", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbc4OeoR6CRebpVfy9KRmHgAb9FwYf-Oct7FOfH37SJA&s=10", "alt": "Headphones "}, {"id": 13, "title": "Riviera Bluetooth", "desc": "Riviera Newly Launched Zeell Wireless Neckband Headphones BT V5.4,500Hrs Standby time Bluetooth", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvysLvn5uwTwpMIiUNxtN3gBHNZ4LxW3N3415WNgz4iQksxbdQWbv9Ylk&s=10", "alt": "Headphones "}, {"id": 14, "title": "Riviera Battery", "desc": "riviera battery PLATINUM SERIES", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDrA2ZNxv0ZMdGEBTrk1VzrwjIHvZ99c6dU8-LTv42fQCIAkav6oJ-HuY&s=10", "alt": "Battery"}, {"id": 15, "title": "Riviera Battery", "desc": "Riviera battery PLATINUM SERIES", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDrA2ZNxv0ZMdGEBTrk1VzrwjIHvZ99c6dU8-LTv42fQCIAkav6oJ-HuY&s=10", "alt": "Battery"}, {"id": 16, "title": "Jio Phone Battery", "desc": "Jio battery", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsK9ZUWplbdHtHmjOr-r-sMpe-TkK8VGGeBqfC3DHq4A&s=10", "alt": "Battery"}, {"id": 17, "title": "Jio Phone Battery", "desc": "BL-5C 1020mAh Battery Original", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgM_Z0-frZKlsTHziqaqH8lg44kz8Cjp5y5cokR0zOn-BjEwA3Un5EHS0&s=10", "alt": "Battery"}, {"id": 18, "title": "Jio Charger", "desc": "LYF 1.5A", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTczK7K79LWYynIg_FcvwV_7vntyiECuaqc71Kd-N-3C06yZ_MVRrlnaaKo&s=10", "alt": "Charger"}, {"id": 19, "title": "Jio Charger", "desc": "LYF 1.5A", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTczK7K79LWYynIg_FcvwV_7vntyiECuaqc71Kd-N-3C06yZ_MVRrlnaaKo&s=10", "alt": "Charger"}, {"id": 20, "title": "Samsung m600 charger", "desc": "GT-E1200Y GT-S3310 M600", "variant": "M600", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaq-bLLzYkaixM4QiSiRyNANSMWIVOgCtM_l8GCC8nFw&s=10", "alt": "Charger"}, {"id": 21, "title": "US Gold Charger", "desc": "High Qualiry Charger 2.5A", "variant": "TYPE-C, V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYC6yMeN_sFkLOlIesvX4erv-A-zFzlfWbPpGdbFBqGA&s=10", "alt": "Charger"}, {"id": 22, "title": "US Gold Charger", "desc": "Mobile Travel jio Charger 1.5A", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKZ5W0dnmeQV5H7HoVeuU8V_reHvOgTU_qijKKi2xapA&s=10", "alt": "Charger"}, {"id": 23, "title": "Vivo", "desc": "Vivo 85W Flash Charger", "variant": "V8", "image": "https://5.imimg.com/data5/SELLER/Default/2024/1/376900261/LU/SL/CR/144312636/vivo-85w-mobile-charger.jpg", "alt": "Charger"}, {"id": 24, "title": "Vivo", "desc": "Vivo 85W Flash Charger", "variant": "TYPE-C", "image": "https://5.imimg.com/data5/SELLER/Default/2024/1/376900261/LU/SL/CR/144312636/vivo-85w-mobile-charger.jpg", "alt": "Charger"}, {"id": 25, "title": "Vivo Pro", "desc": "V50 Pro Flash charge", "variant": "TYPE-C", "image": "https://greatchoice.co.in/wp-content/uploads/2025/11/18633ee3-3bb9-4584-8959-2685d1d1c055.png", "alt": "Charger"}, {"id": 26, "title": "OPPO", "desc": "OPPO 85W SUPERVOOC Charger", "variant": "TYPE-C,V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1RjAb4VR83DmFqIg-xeKJu8quYCsAZz1Vmi5IirnTyg&s=10", "alt": "Charger"}, {"id": 27, "title": "realme", "desc": "realme 85W SUPERVOOC Charger", "variant": "TYPE-C,V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMSC-w-vBFnD8W79l6kuktvFefysi9Ll8en2V9p11xRA&s=10", "alt": "Charger"}, {"id": 28, "title": "mi", "desc": "mi TURBO 85W Charger", "variant": "TYPE-C,V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtR1DiKKtWI5kmsxWECz_6AkcXJ8db6cwMz9g7ymSWaw&s=10", "alt": "Charger"}, {"id": 29, "title": "realme, vivo, mi, oppo", "desc": "30W SUPERVOOC Charger", "variant": "TYPE-C,V8", "image": "https://vyoro.in/cdn/shop/files/ChatGPTImageSep16_2026_12_36_24PM.png?v=1789542399&width=600", "alt": "Charger"}, {"id": 30, "title": "Speaker", "desc": "MINI Speaker 5 W", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpMgwif091oN3OoakaZuD577ASDoj7KOIA4Pr3cSBDWbjvuEOjQYldsqjQ&s=10", "alt": "Speaker"}, {"id": 31, "title": "Speaker", "desc": "TG-113 Bluetooth Speaker", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3WCwGfMrA59-14bDl58MzGXY4dmokaOlXMDtzduhgkg&s=10", "alt": "Speaker"}, {"id": 32, "title": "Speaker", "desc": "MINI Speaker WS-887", "variant": "", "image": "https://www.temptingkart.com/cdn/shop/files/Speaker.jpg?v=1784214850&width=500", "alt": "Speaker"}, {"id": 33, "title": "Bluetooth Headphones", "desc": "Mognetic Earbuds", "variant": "", "image": "https://m.media-amazon.com/images/I/41S1R-HQZJL._AC_UF1000,1000_QL80_.jpg", "alt": "Headphones "}, {"id": 34, "title": "Bluetooth Headphones", "desc": "Mognetic Earbuds", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT46XIGKLk3tDhrAHYzPyX10EJliXdDxLhX1nbC8oJ6ow&s=10", "alt": "Headphones "}, {"id": 35, "title": "Bluetooth Headphones", "desc": "Mognetic Earbuds", "variant": "", "image": "https://image.made-in-china.com/2f0j00rHBUNRvhnycW/Magnetic-Sport-Bluetooth-Earphone-China-Manufacture-Hot-Selling-V4-2-Bluetooth-Version-Wireless-Sport-Mobile-Headphone.webp", "alt": "Headphones "}, {"id": 36, "title": "Bluetooth Headphones", "desc": "Mognetic Earbuds", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_npUHuN83R-vfDrhMpqNCmN1Af9JQx_FCtEO4vS-0sg&s=10", "alt": "Headphones "}, {"id": 37, "title": "Bluetooth Headphones", "desc": "Mognetic Earbuds", "variant": "", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO9hGxXcRFK9o7ioeKxrVgtzbmRpf7RyI17GbXZ2gUqQ&s", "alt": "Headphones "}, {"id": 38, "title": "Headphone", "desc": "Headphone MINGLE", "variant": "", "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR7sBvBntC3jbv7ySTsUaJ2GYQc3GN0ZjQ4xsIm_o1kJRmj9_VZeiuVqhjq636PeA3iFun77HToe-yDdvMKmZ-63xhcdqAYe2xtaIE46fFMlLFLhEbyX5Z1wg", "alt": "Headphone"}, {"id": 39, "title": "Headphone", "desc": "Headphone MINGLE", "variant": "", "image": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ4CYBYwO79YxQ8hy68pNzeJHodhkElyvdKvWfS5INFB9FyBDc8ptDUqjKYtyXKpwWDtodRFgdRNnatfcLzYyyKI_VR_-qPUqt341E_CmkQSL_YtWEWetTnGj0o", "alt": "Headphone"}, {"id": 40, "title": "Headphone", "desc": "Headphone MINGLE", "variant": "", "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSyBD7OhtATJZZSKnxc5V0jKMO5_FKO8rrSL1-wWsbYYbROQCAs8fKdYBJQJx1k7fVJ1UtyAQtvsd-2gjSv45QPeLOb5JGdH6gGDH3L-ocyPlTTTSOIRdYTt4Q", "alt": "Headphone"}, {"id": 41, "title": "Data cable", "desc": "USB 011 Data cable", "variant": "V8", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRio4Gq-YVugLnLqsN4yeQwsTT47XDFH0-TviZ-9Qhuyw&s=10", "alt": "Data cable "}, {"id": 42, "title": "Data cable", "desc": "USB 011 Data cable", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRio4Gq-YVugLnLqsN4yeQwsTT47XDFH0-TviZ-9Qhuyw&s=10", "alt": "Data cable "}, {"id": 43, "title": "Data cable", "desc": "USB-C 1 Meter Data cable", "variant": "TYPE-C", "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAD1e0DojO6DdP9SSHN_q8eQC0GRFs_u363NXpmAb4KA&s=10", "alt": "Data cable "}, {"id": 44, "title": "Boys Sunglasses", "desc": "Stylish boys sunglasses", "variant": "Boys", "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700", "alt": "Boys Sunglasses"}, {"id": 45, "title": "Boys Belt", "desc": "Boys belt", "variant": "Boys", "image": "https://images.unsplash.com/photo-1624222247344-550fb8b2b5a0?w=700", "alt": "Boys Belt"}, {"id": 46, "title": "Boys Watch", "desc": "Boys wrist watch", "variant": "Boys", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700", "alt": "Boys Watch"}, {"id": 47, "title": "Kids Belt", "desc": "Kids belt", "variant": "Kids", "image": "https://images.unsplash.com/photo-1624222247344-550fb8b2b5a0?w=700", "alt": "Kids Belt"}, {"id": 48, "title": "Kids Watch", "desc": "Kids wrist watch", "variant": "Kids", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700", "alt": "Kids Watch"}, {"id": 49, "title": "Battery", "desc": "Mobile batteries", "variant": "Battery", "image": "https://images.unsplash.com/photo-1609592424845-9a5c2f1b7b7b?w=700", "alt": "Battery"}, {"id": 50, "title": "Remote Battery", "desc": "Battery for TV remotes", "variant": "AA / AAA", "image": "https://images.unsplash.com/photo-1609592424845-9a5c2f1b7b7b?w=700", "alt": "Remote Battery"}, {"id": 51, "title": "Rechargeable Battery", "desc": "Rechargeable batteries", "variant": "Rechargeable", "image": "https://images.unsplash.com/photo-1609592424845-9a5c2f1b7b7b?w=700", "alt": "Rechargeable Battery"}, {"id": 52, "title": "Battery Charger", "desc": "Rechargeable battery charger", "variant": "Charger", "image": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=700", "alt": "Battery Charger"}, {"id": 53, "title": "Wall Clock Battery", "desc": "Battery for wall clocks", "variant": "AA", "image": "https://images.unsplash.com/photo-1609592424845-9a5c2f1b7b7b?w=700", "alt": "Wall Clock Battery"}, {"id": 54, "title": "TV Remote", "desc": "TV remote controls", "variant": "TV Accessories", "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=700", "alt": "TV Remote"}, {"id": 55, "title": "TV Cable", "desc": "TV connection cables", "variant": "TV Accessories", "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700", "alt": "TV Cable"}, {"id": 56, "title": "Mobile Back Cover", "desc": "Stylish protective mobile back cover", "variant": "Multiple Models", "image": "", "alt": "Mobile Back Cover"}, {"id": 57, "title": "Tempered Glass", "desc": "Full screen protection tempered glass", "variant": "Multiple Models", "image": "", "alt": "Tempered Glass"}, {"id": 58, "title": "Camera Lens Protector", "desc": "Mobile camera lens protection glass", "variant": "Multiple Models", "image": "", "alt": "Camera Lens Protector"}];
+let cart = JSON.parse(localStorage.getItem('anilShopCart') || '{}');
+let category = 'All';
+function categoryOf(p){
+ const t=(p.title+' '+p.alt+' '+p.desc).toLowerCase();
+ if(t.includes('back cover')||t.includes('tempered glass')||t.includes('lens protector')) return 'Phone Protection';
+ if(t.includes('charger')) return 'Charger';
+ if(t.includes('cable')) return 'Data cable';
+ if(t.includes('battery')) return 'Battery';
+ if(t.includes('speaker')) return 'Speaker';
+ if(t.includes('sunglasses')||t.includes('boys')||t.includes('kids')||t.includes('belt')||t.includes('watch')) return 'Boys & Kids';
+ if(t.includes('tv remote')||t.includes('tv cable')||t.includes('tv accessories')) return 'TV Accessories';
+ if(t.includes('headphone')||t.includes('bluetooth')||t.includes('earbud')) return 'Headphone';
+ return 'Other';
+}
+function save(){localStorage.setItem('anilShopCart',JSON.stringify(cart));updateCartCount()}
+function updateCartCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+// If an online product photo is unavailable, show a clean category-wise illustration.
+function productFallback(product){
+ const t=(product.title+' '+product.desc+' '+product.alt).toLowerCase();
+ let emoji='📦', label='Mobile Accessory', c1='#e8f1ff', c2='#c9dcff';
+ if(t.includes('sunglass')||t.includes('chashma')){emoji='🕶️';label='Sunglasses';c1='#f2eaff';c2='#dac8ff'}
+ else if(t.includes('belt')){emoji='🧷';label='Belt';c1='#fff1e7';c2='#ffd4b3'}
+ else if(t.includes('watch')){emoji='⌚';label='Wrist Watch';c1='#e8f8f0';c2='#bcebd3'}
+ else if(t.includes('back cover')){emoji='📱';label='Mobile Back Cover';c1='#eef2ff';c2='#cbd5ff'}
+ else if(t.includes('tempered glass')){emoji='🛡️';label='Tempered Glass';c1='#e8f7ff';c2='#bde7ff'}
+ else if(t.includes('lens protector')){emoji='📷';label='Camera Lens Guard';c1='#f3efff';c2='#d9ceff'}
+ else if(t.includes('battery')){emoji='🔋';label='Battery';c1='#e8f8ee';c2='#bce8c9'}
+ else if(t.includes('charger')){emoji='🔌';label='Charger';c1='#eaf2ff';c2='#c7d9ff'}
+ else if(t.includes('cable')){emoji='🔗';label='Cable';c1='#fff4e6';c2='#ffddb0'}
+ else if(t.includes('remote')){emoji='📺';label='TV Remote';c1='#f0edff';c2='#d7d0ff'}
+ else if(t.includes('speaker')){emoji='🔊';label='Speaker';c1='#e7f8fb';c2='#bcecf2'}
+ else if(t.includes('headphone')||t.includes('bluetooth')||t.includes('earbud')){emoji='🎧';label='Headphones';c1='#fceafa';c2='#f3c9e9'}
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="600" height="420" rx="28" fill="url(#g)"/><circle cx="300" cy="178" r="112" fill="#ffffff" opacity=".72"/><text x="300" y="220" text-anchor="middle" font-size="126">${emoji}</text><text x="300" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size=" thirty" font-weight="700" fill="#243653">${label}</text></svg>`;
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg.replace('font-size=" thirty"','font-size="30"'));
+}
+function renderProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(category==='All'||categoryOf(p)===category)&&(`${p.title} ${p.desc} ${p.variant}`.toLowerCase().includes(q)));
+ const grid=document.getElementById('productGrid');
+ if(!list.length){grid.innerHTML='<div class="empty">No products found. Try another search.</div>';return}
+ grid.innerHTML=list.map(p=>`<article class="product"><div class="photo"><img loading="lazy" src="${p.image}" alt="${escapeHtml(p.alt||p.title)}" onerror="this.onerror=null;this.src=productFallback(products.find(x=>x.id===${p.id}));"></div><h3>${escapeHtml(p.title)}</h3><p class="desc">${escapeHtml(p.desc)}</p>${p.variant?`<span class="variant">${escapeHtml(p.variant)}</span>`:''}<div class="productbottom"><span class="price">Visit Shop for Price</span><button class="add" onclick="addToCart(${p.id})">+ Add to Enquiry</button></div></article>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setCategory(c,btn){category=c;document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts()}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();renderCart();openCart()}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function removeItem(id){delete cart[id];save();renderCart()}
+function openCart(){document.getElementById('cartPanel').classList.add('show');document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('cartPanel').classList.remove('show');document.getElementById('overlay').classList.remove('show')}
+function renderCart(){
+ const el=document.getElementById('cartItems'), ids=Object.keys(cart);
+ if(!ids.length){el.innerHTML='<div class="empty">Your cart is empty.<br><br>Add products to get started.</div>';return}
+ el.innerHTML=ids.map(id=>{const p=products.find(x=>x.id===Number(id));if(!p)return '';return `<div class="cartrow"><img src="${p.image}" alt="${escapeHtml(p.title)}" onerror="this.onerror=null;this.src=productFallback(products.find(x=>x.id===${p.id}));"><div><b>${escapeHtml(p.title)}</b><small>Price: Visit Shop</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${cart[id]}</span><button onclick="changeQty(${p.id},1)">+</button></div><button class="remove" onclick="removeItem(${p.id})">Remove</button></div><strong>× ${cart[id]}</strong></div>`}).join('');
+}
+function checkout(){
+ const ids=Object.keys(cart);if(!ids.length){alert('Your enquiry list is empty.');return}
+ let lines=['Hello Anil Mobile Shop, I have an enquiry about these products:',''];
+ ids.forEach(id=>{const p=products.find(x=>x.id===Number(id));if(!p)return;lines.push(`${p.title} (${p.variant||p.desc}) x ${cart[id]}`)});
+ lines.push('','Please share availability information. I understand purchases are made only by visiting the shop.');
+ const url='https://wa.me/917898189106?text='+encodeURIComponent(lines.join('\n'));
+ window.open(url,'_blank','noopener');
+}
+
+document.getElementById('year').textContent=new Date().getFullYear();
+renderProducts();updateCartCount();renderCart();
+</script>
+</body>
+</html>
